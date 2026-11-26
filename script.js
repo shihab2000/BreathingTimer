@@ -1,33 +1,52 @@
+let timeleft;
+let timerInterval;
+let isRunning=false;
+
 const timerDisplay=document.getElementById('timer')
 const startBtn=document.getElementById('start-Btn')
 const stopBtn=document.getElementById('stop-Btn')
 
 const startTimer=(duration)=>{
     let timer=duration;
-   const timerInterver= setInterval(()=>{
+        timerInterval= setInterval(()=>{
         const minutes=parseInt(timer/60,10);
         const seconds=parseInt(timer%60,10);
-        timerDisplay.innerHTML=minutes +":"+seconds;
+
+        const displayMinutes=minutes<10? '0' + minutes: minutes;
+        const displaySeconds=seconds<10? '0' + seconds: seconds;
+
+        timerDisplay.innerHTML=displayMinutes +":"+displaySeconds;
 
         if(--timer<0){
-            clearInterval(timerInterver);
+            clearInterval(timerInterval);
             timerDisplay.innerHTML="Breath Out";
 
             setTimeout(()=>{
                 timerDisplay.innerHTML='Breath In';
-                startTimer(timeleft);
-            })
+                isRunning = false;
+            },3000);
         }
 
     },1000)
 }
 
 startBtn.addEventListener('click',()=>{
-    const timeleft=90;
-    startTimer(timeleft);
+
+     if(!isRunning){
+        timeleft=15;
+        startTimer(timeleft);
+        isRunning=true;
+     }
    
 })
 
-startBtn.addEventListener('click',()=>{
+const stopTimer=()=>{
+    clearInterval(timerInterval)
+    timerDisplay.innerHTML='Breath In';
+    isRunning=false;
+}
 
+stopBtn.addEventListener('click',()=>{
+    stopTimer();
+    isRunning=false;
 })
